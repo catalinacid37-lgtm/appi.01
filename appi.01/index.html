@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API REST - Usuarios y Productos</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f0f0f0; }
+    h2 { color: #333; }
+    ul { list-style: none; padding: 0; }
+    li { background: #fff; padding: 10px; margin-bottom: 5px; border-radius: 5px; box-shadow: 0 0 3px rgba(0,0,0,0.2); }
+    button { margin-right: 10px; padding: 5px 10px; }
+  </style>
+</head>
+<body>
+
+  <h1>API REST - Usuarios y Productos</h1>
+
+  <div>
+    <button onclick="cargarUsuarios()">Cargar Usuarios</button>
+    <button onclick="cargarProductos()">Cargar Productos</button>
+  </div>
+
+  <h2>Resultados:</h2>
+  <ul id="resultados"></ul>
+
+  <script>
+    const resultados = document.getElementById('resultados');
+
+    // Función para mostrar datos en la lista
+    function mostrarDatos(datos) {
+      resultados.innerHTML = '';
+      datos.forEach(item => {
+        let li = document.createElement('li');
+        li.textContent = JSON.stringify(item);
+        resultados.appendChild(li);
+      });
+    }
+
+    // Cargar usuarios
+    async function cargarUsuarios() {
+      try {
+        const res = await fetch('http://localhost:3000/api/v1/usuarios');
+        const data = await res.json();
+        if (data.ok) {
+          mostrarDatos(data.data);
+        } else {
+          resultados.innerHTML = `<li>${data.mensaje}</li>`;
+        }
+      } catch (err) {
+        resultados.innerHTML = `<li>Error: ${err.message}</li>`;
+      }
+    }
+
+    // Cargar productos
+    async function cargarProductos() {
+      try {
+        const res = await fetch('http://localhost:3000/api/v1/productos');
+        const data = await res.json();
+        if (data.ok) {
+          mostrarDatos(data.data);
+        } else {
+          resultados.innerHTML = `<li>${data.mensaje}</li>`;
+        }
+      } catch (err) {
+        resultados.innerHTML = `<li>Error: ${err.message}</li>`;
+      }
+    }
+  </script>
+
+</body>
+</html>
